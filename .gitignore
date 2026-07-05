@@ -1,0 +1,10 @@
+.env
+*.local
+state/
+logs/
+tmp/
+__pycache__/
+*.pyc
+target/
+.DS_Store
+

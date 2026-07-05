@@ -1,0 +1,24 @@
+{
+  "schema": "siberia.healthchecks/v1",
+  "timeout_seconds": 8,
+  "endpoints": [
+    {
+      "name": "binance-futures-time",
+      "url": "https://fapi.binance.com/fapi/v1/time",
+      "expect_status": [200]
+    },
+    {
+      "name": "hyperliquid-info",
+      "url": "https://api.hyperliquid.xyz/info",
+      "method": "POST",
+      "body": {"type": "meta"},
+      "expect_status": [200]
+    },
+    {
+      "name": "paradex-system",
+      "url": "https://api.prod.paradex.trade/v1/system/config",
+      "expect_status": [200]
+    }
+  ]
+}
+

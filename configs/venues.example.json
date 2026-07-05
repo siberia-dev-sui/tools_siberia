@@ -1,0 +1,24 @@
+{
+  "schema": "siberia.venues/v1",
+  "venues": [
+    {
+      "name": "binance-usdm",
+      "kind": "cex",
+      "base_url": "https://fapi.binance.com",
+      "enabled": true
+    },
+    {
+      "name": "hyperliquid",
+      "kind": "dex",
+      "base_url": "https://api.hyperliquid.xyz",
+      "enabled": true
+    },
+    {
+      "name": "paradex",
+      "kind": "dex",
+      "base_url": "https://api.prod.paradex.trade",
+      "enabled": false
+    }
+  ]
+}
+

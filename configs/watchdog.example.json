@@ -1,0 +1,19 @@
+{
+  "schema": "siberia.watchdog/v1",
+  "state_out": "/var/lib/siberia-tools/watchdog.json",
+  "checks": [
+    {
+      "type": "heartbeat_file",
+      "name": "market-snapshot",
+      "path": "/var/lib/siberia-tools/market_snapshot.heartbeat",
+      "max_age_seconds": 180
+    },
+    {
+      "type": "command",
+      "name": "health-json-exists",
+      "cmd": ["test", "-s", "/var/lib/siberia-tools/health.json"],
+      "timeout_seconds": 3
+    }
+  ]
+}
+

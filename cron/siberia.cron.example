@@ -1,0 +1,15 @@
+# Siberia Tools example cron.
+# Review paths before installing with crontab.
+
+# Health every minute.
+* * * * * python3 /opt/siberia-tools/bin/siberia-health.py --config /etc/siberia-tools/healthchecks.example.json --out /var/lib/siberia-tools/health.json >> /var/log/siberia-tools/health.log 2>&1
+
+# Market snapshot every minute.
+* * * * * python3 /opt/siberia-tools/bin/siberia-market-snapshot.py --binance-symbols BTCUSDT,ETHUSDT,SOLUSDT --hyperliquid --out /var/lib/siberia-tools/market_snapshot.json >> /var/log/siberia-tools/market_snapshot.log 2>&1
+
+# Risk gate every minute.
+* * * * * python3 /opt/siberia-tools/bin/siberia-gate.py --policy /etc/siberia-tools/risk-policy.example.json --health /var/lib/siberia-tools/health.json --market /var/lib/siberia-tools/market_snapshot.json --out /var/lib/siberia-tools/gate_decision.json >> /var/log/siberia-tools/gate.log 2>&1
+
+# Web radar every 10 minutes.
+*/10 * * * * python3 /opt/siberia-tools/bin/siberia-web-radar.py --query "Hyperliquid listing OR delisting OR exploit" --query "Binance futures listing OR delisting" --out /var/lib/siberia-tools/web_radar.jsonl >> /var/log/siberia-tools/web_radar.log 2>&1
+
